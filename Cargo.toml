@@ -1,0 +1,23 @@
+[package]
+name = "nixa"
+version = "0.2.0"
+edition = "2021"
+description = "Agent harness CLI kecil berbahasa Rust untuk Termux dan VPS Linux"
+license = "MIT"
+
+[[bin]]
+name = "nixa"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+ratatui = { version = "0.29", default-features = false, features = ["crossterm"] }
+crossterm = { version = "0.28", default-features = false, features = ["events"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
